@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>旅途手帳 (TabiNote) | 旅遊行程規劃與筆記</title>
+  <title>旅途手帳| 旅遊行程規劃與筆記</title>
 
   <!-- PWA & iOS 加入主畫面設定 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -27,8 +27,7 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- PeerJS & QRCode.js CDN (跨裝置連線與 QR Code 產生) -->
-  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <!-- QRCode.js CDN (離線 QR Code 產生) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <script>
@@ -156,8 +155,8 @@
       background-size: 16px 16px;
     }
 
-    #sync-qrcode-box img,
-    #sync-qrcode-box canvas {
+    #text-sync-qrcode-box img,
+    #text-sync-qrcode-box canvas {
       margin: 0 auto;
       border-radius: 0.75rem;
     }
@@ -257,7 +256,7 @@
           <i data-lucide="calculator" class="w-4 h-4 text-sage-500"></i>
           <span>匯率速算機</span>
         </button>
-        <button type="button" onclick="openSyncModal('text')" class="w-full flex items-center justify-between px-3.5 py-2 rounded-xl text-xs font-semibold text-terra-600 bg-terra-50/70 hover:bg-terra-50 border border-terra-100 transition">
+        <button type="button" onclick="openSyncModal()" class="w-full flex items-center justify-between px-3.5 py-2 rounded-xl text-xs font-semibold text-terra-600 bg-terra-50/70 hover:bg-terra-50 border border-terra-100 transition">
           <span class="flex items-center gap-3">
             <i data-lucide="repeat" class="w-4 h-4 text-terra-500"></i>
             <span>雙機同步與空間</span>
@@ -297,7 +296,7 @@
             <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
             <span class="hidden min-[360px]:inline">速算</span>
           </button>
-          <button type="button" onclick="openSyncModal('text')" title="雙機同步與空間" class="flex items-center gap-1 bg-terra-50 text-terra-600 border border-terra-200 px-2 py-1.5 rounded-full text-[11px] font-bold hover:bg-terra-100 active:scale-95 transition">
+          <button type="button" onclick="openSyncModal()" title="雙機同步與空間" class="flex items-center gap-1 bg-terra-50 text-terra-600 border border-terra-200 px-2 py-1.5 rounded-full text-[11px] font-bold hover:bg-terra-100 active:scale-95 transition">
             <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
             <span class="hidden min-[390px]:inline">同步</span>
           </button>
@@ -318,7 +317,7 @@
         </div>
 
         <div class="flex items-center gap-2.5 shrink-0">
-          <button type="button" onclick="openSyncModal('text')" class="flex items-center gap-1.5 bg-paper text-terra-600 border border-terra-200 px-3.5 py-2 rounded-xl text-xs font-bold hover:bg-terra-50 shadow-2xs transition">
+          <button type="button" onclick="openSyncModal()" class="flex items-center gap-1.5 bg-paper text-terra-600 border border-terra-200 px-3.5 py-2 rounded-xl text-xs font-bold hover:bg-terra-50 shadow-2xs transition">
             <i data-lucide="repeat" class="w-4 h-4"></i>
             <span>雙機同步</span>
           </button>
@@ -435,11 +434,11 @@
     const TEXT_SYNC_PREFIX = 'TABINOTE:';
 
     const THEME_COLORS = {
-      terra: { name: '暖陽陶橘', bg: 'bg-terra-500', light: 'bg-terra-50', text: 'text-terra-600', border: 'border-terra-200' },
-      sage: { name: '鼠尾草綠', bg: 'bg-sage-500', light: 'bg-sage-50', text: 'text-sage-600', border: 'border-sage-200' },
-      ocean: { name: '海鹽湛藍', bg: 'bg-sky-600', light: 'bg-sky-50', text: 'text-sky-700', border: 'border-sky-200' },
-      berry: { name: '山莓暮紫', bg: 'bg-rose-500', light: 'bg-rose-50', text: 'text-rose-600', border: 'border-rose-200' },
-      amber: { name: '焙茶琥珀', bg: 'bg-amber-600', light: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-200' }
+      terra: { name: '暖陽陶橘', bg: 'bg-terra-500', light: 'bg-terra-50', text: 'text-terra-600', border: 'border-terra-200', dotBorder: 'border-terra-500' },
+      sage: { name: '鼠尾草綠', bg: 'bg-sage-500', light: 'bg-sage-50', text: 'text-sage-600', border: 'border-sage-200', dotBorder: 'border-sage-500' },
+      ocean: { name: '海鹽湛藍', bg: 'bg-sky-600', light: 'bg-sky-50', text: 'text-sky-700', border: 'border-sky-200', dotBorder: 'border-sky-600' },
+      berry: { name: '山莓暮紫', bg: 'bg-rose-500', light: 'bg-rose-50', text: 'text-rose-600', border: 'border-rose-200', dotBorder: 'border-rose-500' },
+      amber: { name: '焙茶琥珀', bg: 'bg-amber-600', light: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-200', dotBorder: 'border-amber-600' }
     };
 
     const ACTIVITY_CATEGORIES = {
@@ -660,10 +659,11 @@
     let pendingNoteImageStats = null;
 
     // 同步彈窗狀態管理
-    let activePeer = null;
-    let currentSyncCode = '';
-    let syncModalTab = 'text'; // 'text' | 'peer'
     let syncMergeMode = 'merge'; // 'merge' | 'overwrite'
+
+    function isSafeImageDataUrl(src) {
+      return typeof src === 'string' && /^data:image\/(png|jpe?g|gif|webp|avif|bmp);base64,[a-z0-9+/=]+$/i.test(src.trim());
+    }
 
     function normalizeTripData(trip) {
       if (!trip) return trip;
@@ -672,11 +672,32 @@
       trip.currency = code;
       trip.currencySymbol = trip.currencySymbol || (preset ? preset.symbol : `${code} `);
       trip.exchangeRate = code === 'TWD' ? 1 : (Number(trip.exchangeRate) > 0 ? Number(trip.exchangeRate) : (preset ? preset.defaultRate : 1));
+      trip.budget = Math.max(0, Number(trip.budget) || 0);
       trip.days = Math.max(1, Number(trip.days) || 1);
       trip.updatedAt = Number(trip.updatedAt) || Date.now();
-      trip.itinerary = Array.isArray(trip.itinerary) ? trip.itinerary : [];
-      trip.notes = Array.isArray(trip.notes) ? trip.notes : [];
-      trip.checklist = Array.isArray(trip.checklist) ? trip.checklist : [];
+      trip.itinerary = (Array.isArray(trip.itinerary) ? trip.itinerary : []).map(act => ({
+        ...act,
+        id: String(act?.id || generateId('act')),
+        day: Math.max(1, Number(act?.day) || 1),
+        time: String(act?.time || '00:00'),
+        title: String(act?.title || ''),
+        location: String(act?.location || ''),
+        note: String(act?.note || ''),
+        cost: Number(act?.cost) || 0
+      }));
+      trip.notes = (Array.isArray(trip.notes) ? trip.notes : []).map(n => ({
+        ...n,
+        id: String(n?.id || generateId('note')),
+        title: String(n?.title || ''),
+        content: String(n?.content || ''),
+        image: isSafeImageDataUrl(n?.image) ? n.image.trim() : ''
+      }));
+      trip.checklist = (Array.isArray(trip.checklist) ? trip.checklist : []).map(c => ({
+        ...c,
+        id: String(c?.id || generateId('chk')),
+        text: String(c?.text || ''),
+        checked: Boolean(c?.checked)
+      }));
       return trip;
     }
 
@@ -724,14 +745,18 @@
       return new Promise((resolve, reject) => {
         const tx = db.transaction(IDB_STORE, 'readwrite');
         const store = tx.objectStore(IDB_STORE);
-        const req = store.put(data, IDB_RECORD_KEY);
-        req.onsuccess = () => {
+        store.put(data, IDB_RECORD_KEY);
+        tx.oncomplete = () => {
           db.close();
           resolve(true);
         };
-        req.onerror = () => {
+        tx.onerror = () => {
           db.close();
-          reject(req.error);
+          reject(tx.error || new Error('IndexedDB 寫入失敗'));
+        };
+        tx.onabort = () => {
+          db.close();
+          reject(tx.error || new Error('IndexedDB 交易已中止'));
         };
       });
     }
@@ -794,6 +819,15 @@
       }
     }
 
+    let idbWriteQueue = Promise.resolve();
+
+    function enqueueIDBWrite(data) {
+      idbWriteQueue = idbWriteQueue
+        .catch(() => {})
+        .then(() => writeToIDB(data));
+      return idbWriteQueue;
+    }
+
     function saveState(stateToSave = appState, touchCurrentTrip = true) {
       if (touchCurrentTrip && stateToSave === appState) {
         const cur = stateToSave.trips.find(t => t.id === stateToSave.currentTripId);
@@ -801,7 +835,7 @@
       }
 
       if (storageEngineMode === 'indexeddb') {
-        writeToIDB(stateToSave).catch((err) => {
+        enqueueIDBWrite(stateToSave).catch((err) => {
           console.error('寫入 IndexedDB 失敗，嘗試降級寫入 localStorage:', err);
           try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(stateToSave));
@@ -867,7 +901,23 @@
         .replace(/'/g, '&#039;');
     }
 
-    function copyTextToClipboard(text, successMsg = '已複製到剪貼簿') {
+    function linkifyEscapedText(str) {
+      const escaped = escapeHtml(str);
+      return escaped.replace(/(https?:\/\/[^\s<>"']+)/g, (url) => {
+        return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-terra-600 underline decoration-terra-300 hover:text-terra-700 break-all">${url}</a>`;
+      });
+    }
+
+    async function copyTextToClipboard(text, successMsg = '已複製到剪貼簿') {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          if (successMsg) showToast(successMsg);
+          return true;
+        } catch (err) {
+          // 降級至 execCommand
+        }
+      }
       const textarea = document.createElement('textarea');
       textarea.value = text;
       textarea.style.position = 'fixed';
@@ -1024,6 +1074,14 @@
       window.open(url, '_blank', 'noopener,noreferrer');
     }
 
+    function openGoogleMapsRoute(originQuery, destQuery) {
+      if (!originQuery || !destQuery) return;
+      const origin = originQuery.trim();
+      const dest = destQuery.trim();
+      const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(dest)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
     function getTripCurrencyInfo(trip) {
       const code = (trip?.currency || 'TWD').toUpperCase();
       const preset = CURRENCY_PRESETS.find(p => p.code === code);
@@ -1145,11 +1203,9 @@
       document.querySelectorAll('.nav-item').forEach(btn => {
         const isTarget = btn.dataset.tab === currentTab;
         if (isTarget) {
-          btn.classList.remove('text-charcoal-400', 'font-medium');
-          btn.classList.add('text-terra-500', 'font-bold');
+          btn.className = `nav-item flex flex-col items-center justify-center gap-0.5 ${theme.text} font-bold transition`;
         } else {
-          btn.classList.remove('text-terra-500', 'font-bold');
-          btn.classList.add('text-charcoal-400', 'font-medium');
+          btn.className = 'nav-item flex flex-col items-center justify-center gap-0.5 text-charcoal-400 font-medium transition';
         }
       });
 
@@ -1249,7 +1305,7 @@
       for (let d = 1; d <= trip.days; d++) {
         const dayActs = trip.itinerary
           .filter(a => a.day === d)
-          .sort((a, b) => a.time.localeCompare(b.time));
+          .sort((a, b) => (a.time || '').localeCompare(b.time || ''));
         const dayCost = dayActs.reduce((sum, a) => sum + (Number(a.cost) || 0), 0);
         const dayMoney = formatMoneyWithTwd(dayCost, trip);
         const dateInfo = getDayDateInfo(trip.startDate, d);
@@ -1283,12 +1339,18 @@
         `;
       }
 
-      const recentNotesHtml = trip.notes.length === 0
+      const budgetVal = Number(trip.budget) || 0;
+      const budgetPercent = budgetVal > 0 ? Math.min(100, Math.round((totalCost / budgetVal) * 100)) : 0;
+      const isOverBudget = budgetVal > 0 && totalCost > budgetVal;
+      const budgetMoney = budgetVal > 0 ? formatMoneyWithTwd(budgetVal, trip) : null;
+
+      const sortedOverviewNotes = [...trip.notes].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+      const recentNotesHtml = sortedOverviewNotes.length === 0
         ? `<div class="bg-paper rounded-2xl p-6 border border-dashed border-sand text-center">
             <p class="text-xs text-charcoal-500 mb-2">尚未建立任何隨手筆記</p>
             <button type="button" onclick="switchTab('notes')" class="text-xs font-bold text-terra-600 hover:underline">前往新增筆記 →</button>
           </div>`
-        : trip.notes.slice(0, 3).map(note => {
+        : sortedOverviewNotes.slice(0, 3).map(note => {
             const cat = NOTE_CATEGORIES[note.category] || NOTE_CATEGORIES.diary;
             return `
               <div onclick="switchTab('notes')" class="bg-paper p-3.5 rounded-2xl shadow-soft border border-sand hover:border-terra-200 transition cursor-pointer">
@@ -1316,7 +1378,7 @@
                     <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
                     ${countdown}
                   </span>
-                  <button type="button" onclick="openTripFormModal('${trip.id}')" class="p-2 rounded-full bg-white/15 hover:bg-white/25 transition" title="編輯旅程資訊與匯率">
+                  <button type="button" data-trip-id="${escapeHtml(trip.id)}" onclick="openTripFormModal(this.dataset.tripId)" class="p-2 rounded-full bg-white/15 hover:bg-white/25 transition" title="編輯旅程資訊與匯率">
                     <i data-lucide="pencil" class="w-4 h-4"></i>
                   </button>
                 </div>
@@ -1332,7 +1394,7 @@
             </div>
 
             <!-- 匯率設定快捷卡片 -->
-            <div onclick="openTripFormModal('${trip.id}')" class="bg-paper px-4 py-3 md:p-5 rounded-2xl md:rounded-3xl shadow-soft border border-sand hover:border-terra-200 flex md:flex-col items-center md:items-start justify-between gap-3 active:scale-[0.99] transition cursor-pointer">
+            <div data-trip-id="${escapeHtml(trip.id)}" onclick="openTripFormModal(this.dataset.tripId)" class="bg-paper px-4 py-3 md:p-5 rounded-2xl md:rounded-3xl shadow-soft border border-sand hover:border-terra-200 flex md:flex-col items-center md:items-start justify-between gap-3 active:scale-[0.99] transition cursor-pointer">
               <div class="flex md:flex-col items-center md:items-start gap-2.5 md:gap-3 min-w-0 flex-1">
                 <div class="w-8 h-8 md:w-11 md:h-11 rounded-xl md:rounded-2xl bg-sage-50 text-sage-600 flex items-center justify-center shrink-0">
                   <i data-lucide="arrow-left-right" class="w-4 h-4 md:w-5 md:h-5"></i>
@@ -1373,6 +1435,19 @@
                 !totalMoney.isTWD
                   ? `<div class="text-xs font-bold text-terra-600 mt-0.5 truncate">${totalMoney.twdText}</div>`
                   : `<div class="text-[11px] text-charcoal-400 mt-0.5">新台幣總計</div>`
+              }
+              ${
+                budgetVal > 0
+                  ? `<div class="mt-2">
+                      <div class="flex items-center justify-between text-[10px] font-bold ${isOverBudget ? 'text-rose-600' : 'text-charcoal-500'} mb-1">
+                        <span>預算 ${budgetMoney.localText}</span>
+                        <span>${isOverBudget ? '已超支' : `${budgetPercent}%`}</span>
+                      </div>
+                      <div class="w-full h-1.5 bg-cream rounded-full overflow-hidden border border-sand/60">
+                        <div class="h-full ${isOverBudget ? 'bg-rose-500' : 'bg-terra-500'} rounded-full transition-all duration-300" style="width: ${budgetPercent}%"></div>
+                      </div>
+                    </div>`
+                  : ''
               }
             </div>
 
@@ -1464,7 +1539,7 @@
 
       const dayActivities = trip.itinerary
         .filter(a => a.day === selectedDay)
-        .sort((a, b) => a.time.localeCompare(b.time));
+        .sort((a, b) => (a.time || '').localeCompare(b.time || ''));
 
       const dayCost = dayActivities.reduce((sum, a) => sum + (Number(a.cost) || 0), 0);
       const dayMoney = formatMoneyWithTwd(dayCost, trip);
@@ -1510,13 +1585,28 @@
         `;
       } else {
         timelineHtml = `<div class="relative pl-4 space-y-4 before:content-[''] before:absolute before:left-[23px] before:top-4 before:bottom-4 before:w-0.5 before:bg-sand">`;
-        dayActivities.forEach(act => {
+        dayActivities.forEach((act, idx) => {
           const cat = ACTIVITY_CATEGORIES[act.category] || ACTIVITY_CATEGORIES.sightseeing;
           const actCostNum = Number(act.cost) || 0;
           const actMoney = formatMoneyWithTwd(actCostNum, trip);
+          const prevAct = idx > 0 ? dayActivities[idx - 1] : null;
+          const canRouteFromPrev = Boolean(prevAct && prevAct.location && act.location);
+
+          if (canRouteFromPrev) {
+            timelineHtml += `
+              <div class="relative flex items-center gap-3.5 pl-0.5 -my-1.5">
+                <div class="relative z-10 w-3 h-3 rounded-full bg-sage-100 border-2 border-sage-500 ml-0.5 shrink-0"></div>
+                <button type="button" data-origin="${escapeHtml(prevAct.location)}" data-dest="${escapeHtml(act.location)}" onclick="openGoogleMapsRoute(this.dataset.origin, this.dataset.dest)" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-sage-700 bg-sage-50/90 hover:bg-sage-100 border border-sage-200/80 px-2.5 py-1 rounded-full transition active:scale-95">
+                  <i data-lucide="route" class="w-3 h-3"></i>
+                  <span>從上一站導航至此</span>
+                </button>
+              </div>
+            `;
+          }
+
           timelineHtml += `
             <div class="relative flex gap-3.5 group min-w-0">
-              <div class="relative z-10 w-4 h-4 rounded-full bg-paper border-4 border-terra-500 mt-4 shrink-0 shadow-2xs"></div>
+              <div class="relative z-10 w-4 h-4 rounded-full bg-paper border-4 ${theme.dotBorder} mt-4 shrink-0 shadow-2xs"></div>
 
               <div class="flex-1 min-w-0 bg-paper rounded-2xl p-4 shadow-soft border border-sand hover:border-terra-200 transition overflow-hidden">
                 <!-- 頂部列：左側時間與標籤 (min-w-0) + 右側固定操作按鈕 (shrink-0) -->
@@ -1529,10 +1619,10 @@
                     </span>
                   </div>
                   <div class="flex items-center gap-1 shrink-0 relative z-10 bg-paper pl-1">
-                    <button type="button" onclick="openActivityModal('${act.id}')" class="p-2 text-charcoal-500 hover:text-sage-600 rounded-xl bg-cream/70 hover:bg-sage-50 border border-sand/70 active:scale-95 transition" title="編輯行程" aria-label="編輯行程">
+                    <button type="button" data-id="${escapeHtml(act.id)}" onclick="openActivityModal(this.dataset.id)" class="p-2 text-charcoal-500 hover:text-sage-600 rounded-xl bg-cream/70 hover:bg-sage-50 border border-sand/70 active:scale-95 transition" title="編輯行程" aria-label="編輯行程">
                       <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                     </button>
-                    <button type="button" onclick="confirmDeleteActivity('${act.id}')" class="p-2 text-charcoal-500 hover:text-rose-500 rounded-xl bg-cream/70 hover:bg-rose-50 border border-sand/70 active:scale-95 transition" title="刪除行程" aria-label="刪除行程">
+                    <button type="button" data-id="${escapeHtml(act.id)}" onclick="confirmDeleteActivity(this.dataset.id)" class="p-2 text-charcoal-500 hover:text-rose-500 rounded-xl bg-cream/70 hover:bg-rose-50 border border-sand/70 active:scale-95 transition" title="刪除行程" aria-label="刪除行程">
                       <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                     </button>
                   </div>
@@ -1579,10 +1669,19 @@
 
           <!-- 手機版當日小計標題列 (< 768px) -->
           <div class="md:hidden flex items-center justify-between bg-paper px-4 py-2.5 rounded-2xl border border-sand shadow-2xs gap-2">
-            <div class="text-xs font-extrabold text-charcoal-900 shrink-0">
-              Day ${selectedDay} · ${currentDayInfo.fullDate} (${currentDayInfo.weekday})
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="text-xs font-extrabold text-charcoal-900 truncate">
+                Day ${selectedDay} · ${currentDayInfo.fullDate} (${currentDayInfo.weekday})
+              </div>
+              ${
+                dayActivities.length > 0
+                  ? `<button type="button" onclick="copyDayItineraryText()" title="複製當日行程文字" class="p-1.5 rounded-lg bg-cream border border-sand text-charcoal-600 hover:text-sage-600 shrink-0">
+                      <i data-lucide="share" class="w-3.5 h-3.5"></i>
+                    </button>`
+                  : ''
+              }
             </div>
-            <div class="text-right">
+            <div class="text-right shrink-0">
               <div class="text-xs font-extrabold text-charcoal-900">
                 <span class="text-[11px] font-normal text-charcoal-400">當日：</span>${dayMoney.localText}
               </div>
@@ -1626,6 +1725,14 @@
                   <i data-lucide="plus" class="w-4 h-4"></i>
                   新增 Day ${selectedDay} 行程
                 </button>
+                ${
+                  dayActivities.length > 0
+                    ? `<button type="button" onclick="copyDayItineraryText()" class="w-full py-2.5 rounded-2xl bg-cream border border-sand text-charcoal-700 font-bold text-xs hover:bg-sand/40 flex items-center justify-center gap-1.5 transition">
+                        <i data-lucide="copy" class="w-3.5 h-3.5 text-sage-600"></i>
+                        複製當日行程文字分享
+                      </button>`
+                    : ''
+                }
               </div>
             </div>
           </div>
@@ -1651,9 +1758,50 @@
       showToast(`已新增 Day ${trip.days}`);
     }
 
+    function copyDayItineraryText() {
+      const trip = getCurrentTrip();
+      const info = getDayDateInfo(trip.startDate, selectedDay);
+      const dayActs = trip.itinerary
+        .filter(a => a.day === selectedDay)
+        .sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+
+      if (dayActs.length === 0) {
+        showToast('當日尚無行程可複製');
+        return;
+      }
+
+      const lines = [
+        `【${trip.title}】Day ${selectedDay} (${info.fullDate} ${info.weekday})`
+      ];
+
+      dayActs.forEach((act, idx) => {
+        const cat = ACTIVITY_CATEGORIES[act.category]?.label || '行程';
+        const costNum = Number(act.cost) || 0;
+        const costStr = costNum > 0 ? ` (${formatMoneyWithTwd(costNum, trip).localText})` : '';
+        lines.push(`${idx + 1}. ${act.time} [${cat}] ${act.title}${costStr}`);
+        if (act.location) lines.push(`   地點：${act.location}`);
+        if (act.note) lines.push(`   備註：${act.note.replace(/\n/g, ' ')}`);
+      });
+
+      copyTextToClipboard(lines.join('\n'), `已複製 Day ${selectedDay} 行程文字`);
+    }
+
     // ------------------------------------------
     // 分頁 3：隨手筆記 (Travel Notes)
     // ------------------------------------------
+    function getFilteredSortedNotes(trip) {
+      const q = noteSearchQuery.trim().toLowerCase();
+      return trip.notes
+        .filter(n => {
+          const matchCat = noteFilter === 'all' || n.category === noteFilter;
+          const title = (n.title || '').toLowerCase();
+          const content = (n.content || '').toLowerCase();
+          const matchQuery = !q || title.includes(q) || content.includes(q);
+          return matchCat && matchQuery;
+        })
+        .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+    }
+
     function renderNotesView(trip, theme) {
       const filters = [
         { key: 'all', label: '全部' },
@@ -1676,68 +1824,9 @@
         `;
       }).join('');
 
-      const q = noteSearchQuery.trim().toLowerCase();
-      const filteredNotes = trip.notes.filter(n => {
-        const matchCat = noteFilter === 'all' || n.category === noteFilter;
-        const matchQuery = !q || n.title.toLowerCase().includes(q) || n.content.toLowerCase().includes(q);
-        return matchCat && matchQuery;
-      });
+      const filteredNotes = getFilteredSortedNotes(trip);
 
-      let notesListHtml = '';
-      if (filteredNotes.length === 0) {
-        notesListHtml = `
-          <div class="bg-paper rounded-3xl p-8 text-center border border-dashed border-sand my-4">
-            <div class="w-12 h-12 rounded-2xl bg-terra-50 text-terra-500 flex items-center justify-center mx-auto mb-3">
-              <i data-lucide="notebook-pen" class="w-6 h-6"></i>
-            </div>
-            <h4 class="font-bold text-charcoal-900 text-sm mb-1">找不到相關筆記</h4>
-            <p class="text-xs text-charcoal-500">試試切換其他分類，或點擊新增按鈕寫下新的旅遊靈感！</p>
-          </div>
-        `;
-      } else {
-        notesListHtml = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 md:gap-4">`;
-        filteredNotes.forEach(note => {
-          const cat = NOTE_CATEGORIES[note.category] || NOTE_CATEGORIES.diary;
-          const imgHtml = note.image
-            ? `<div onclick="openImageLightbox('${note.id}')" class="relative mb-2.5 rounded-xl overflow-hidden border border-sand bg-cream cursor-zoom-in group/img">
-                <img src="${note.image}" alt="${escapeHtml(note.title)}" loading="lazy" class="w-full h-40 object-cover group-hover/img:scale-[1.02] transition-transform duration-300" />
-                <span class="absolute bottom-2 right-2 bg-charcoal-900/75 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full backdrop-blur-xs flex items-center gap-1">
-                  <i data-lucide="maximize-2" class="w-2.5 h-2.5"></i>
-                  點擊放大
-                </span>
-              </div>`
-            : '';
-
-          notesListHtml += `
-            <div class="bg-paper rounded-2xl p-4 shadow-soft border border-sand hover:border-terra-200 transition journal-dots flex flex-col justify-between min-w-0">
-              <div class="min-w-0">
-                <div class="flex items-center justify-between gap-2 mb-2">
-                  <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full ${cat.badge} shrink-0">
-                    <i data-lucide="${cat.icon}" class="w-3 h-3"></i>
-                    ${cat.label}
-                  </span>
-                  <div class="flex items-center gap-0.5 shrink-0">
-                    <span class="text-[11px] text-charcoal-400 mr-1">${escapeHtml(note.updatedAt || '')}</span>
-                    <button type="button" onclick="copyNoteContent('${note.id}')" class="p-1.5 text-charcoal-400 hover:text-sage-600 rounded-lg hover:bg-sage-50 transition" title="複製內容">
-                      <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                    </button>
-                    <button type="button" onclick="openNoteModal('${note.id}')" class="p-1.5 text-charcoal-400 hover:text-terra-600 rounded-lg hover:bg-terra-50 transition" title="編輯">
-                      <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                    </button>
-                    <button type="button" onclick="confirmDeleteNote('${note.id}')" class="p-1.5 text-charcoal-400 hover:text-rose-500 rounded-lg hover:bg-rose-50 transition" title="刪除">
-                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                    </button>
-                  </div>
-                </div>
-                <h4 class="font-bold text-base text-charcoal-900 mb-1.5 break-words">${escapeHtml(note.title)}</h4>
-                ${imgHtml}
-              </div>
-              <p class="text-xs text-charcoal-700 whitespace-pre-line break-words leading-relaxed bg-paper/90 p-2.5 rounded-xl border border-sand/80">${escapeHtml(note.content)}</p>
-            </div>
-          `;
-        });
-        notesListHtml += `</div>`;
-      }
+      const notesListHtml = renderNotesListHtml(filteredNotes);
 
       return `
         <div class="space-y-4 animate-view">
@@ -1752,13 +1841,9 @@
                 placeholder="搜尋美食名單、訂房代號或伴手禮..."
                 class="w-full bg-paper border border-sand rounded-2xl pl-10 pr-9 py-2.5 text-sm text-charcoal-900 placeholder:text-charcoal-400 focus:outline-none focus:border-terra-500 shadow-2xs"
               />
-              ${
-                noteSearchQuery
-                  ? `<button type="button" onclick="handleNoteSearch('')" class="absolute right-3 top-1/2 -translate-y-1/2 text-charcoal-400 hover:text-charcoal-700">
-                      <i data-lucide="x-circle" class="w-4 h-4"></i>
-                    </button>`
-                  : ''
-              }
+              <button type="button" id="note-search-clear-btn" onclick="clearNoteSearch()" class="${noteSearchQuery ? '' : 'hidden'} absolute right-3 top-1/2 -translate-y-1/2 text-charcoal-400 hover:text-charcoal-700">
+                <i data-lucide="x-circle" class="w-4 h-4"></i>
+              </button>
             </div>
 
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0">
@@ -1766,9 +1851,76 @@
             </div>
           </div>
 
-          ${notesListHtml}
+          <div id="notes-list-container">
+            ${notesListHtml}
+          </div>
         </div>
       `;
+    }
+
+    function renderNotesListHtml(filteredNotes) {
+      if (filteredNotes.length === 0) {
+        return `
+          <div class="bg-paper rounded-3xl p-8 text-center border border-dashed border-sand my-4">
+            <div class="w-12 h-12 rounded-2xl bg-terra-50 text-terra-500 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="notebook-pen" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-bold text-charcoal-900 text-sm mb-1">找不到相關筆記</h4>
+            <p class="text-xs text-charcoal-500">試試切換其他分類，或點擊新增按鈕寫下新的旅遊靈感！</p>
+          </div>
+        `;
+      }
+
+      let html = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 md:gap-4">`;
+      filteredNotes.forEach(note => {
+        const cat = NOTE_CATEGORIES[note.category] || NOTE_CATEGORIES.diary;
+        const safeImage = isSafeImageDataUrl(note.image) ? note.image.trim() : '';
+        const imgHtml = safeImage
+          ? `<div data-id="${escapeHtml(note.id)}" onclick="openImageLightbox(this.dataset.id)" class="relative mb-2.5 rounded-xl overflow-hidden border border-sand bg-cream cursor-zoom-in group/img">
+              <img src="${safeImage}" alt="${escapeHtml(note.title)}" loading="lazy" class="w-full h-40 object-cover group-hover/img:scale-[1.02] transition-transform duration-300" />
+              <span class="absolute bottom-2 right-2 bg-charcoal-900/75 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full backdrop-blur-xs flex items-center gap-1">
+                <i data-lucide="maximize-2" class="w-2.5 h-2.5"></i>
+                點擊放大
+              </span>
+            </div>`
+          : '';
+
+        html += `
+          <div class="bg-paper rounded-2xl p-4 shadow-soft border ${note.pinned ? 'border-terra-300 ring-1 ring-terra-200/70' : 'border-sand'} hover:border-terra-200 transition journal-dots flex flex-col justify-between min-w-0">
+            <div class="min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full ${cat.badge} shrink-0">
+                  <i data-lucide="${cat.icon}" class="w-3 h-3"></i>
+                  ${cat.label}
+                </span>
+                <div class="flex items-center gap-0.5 shrink-0">
+                  <span class="text-[11px] text-charcoal-400 mr-1">${escapeHtml(note.updatedAt || '')}</span>
+                  <button type="button" data-id="${escapeHtml(note.id)}" onclick="togglePinNote(this.dataset.id)" class="p-1.5 ${note.pinned ? 'text-terra-600 bg-terra-50' : 'text-charcoal-400 hover:text-terra-600 hover:bg-terra-50'} rounded-lg transition" title="${note.pinned ? '取消置頂' : '置頂筆記'}">
+                    <i data-lucide="pin" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button type="button" data-id="${escapeHtml(note.id)}" onclick="copyNoteContent(this.dataset.id)" class="p-1.5 text-charcoal-400 hover:text-sage-600 rounded-lg hover:bg-sage-50 transition" title="複製內容">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button type="button" data-id="${escapeHtml(note.id)}" onclick="openNoteModal(this.dataset.id)" class="p-1.5 text-charcoal-400 hover:text-terra-600 rounded-lg hover:bg-terra-50 transition" title="編輯">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button type="button" data-id="${escapeHtml(note.id)}" onclick="confirmDeleteNote(this.dataset.id)" class="p-1.5 text-charcoal-400 hover:text-rose-500 rounded-lg hover:bg-rose-50 transition" title="刪除">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+              <h4 class="font-bold text-base text-charcoal-900 mb-1.5 break-words flex items-center gap-1.5">
+                ${note.pinned ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-terra-100 text-terra-700 shrink-0">置頂</span>' : ''}
+                <span>${escapeHtml(note.title)}</span>
+              </h4>
+              ${imgHtml}
+            </div>
+            <p class="text-xs text-charcoal-700 whitespace-pre-line break-words leading-relaxed bg-paper/90 p-2.5 rounded-xl border border-sand/80">${linkifyEscapedText(note.content)}</p>
+          </div>
+        `;
+      });
+      html += `</div>`;
+      return html;
     }
 
     function setNoteFilter(key) {
@@ -1778,12 +1930,38 @@
 
     function handleNoteSearch(val) {
       noteSearchQuery = val;
-      renderApp();
+      const trip = getCurrentTrip();
+      const filteredNotes = getFilteredSortedNotes(trip);
+
+      const container = document.getElementById('notes-list-container');
+      const clearBtn = document.getElementById('note-search-clear-btn');
+      if (container) {
+        container.innerHTML = renderNotesListHtml(filteredNotes);
+        if (window.lucide) lucide.createIcons();
+      }
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', !val);
+      }
+    }
+
+    function clearNoteSearch() {
       const input = document.getElementById('note-search-input');
       if (input) {
+        input.value = '';
         input.focus();
-        input.setSelectionRange(val.length, val.length);
       }
+      handleNoteSearch('');
+    }
+
+    function togglePinNote(noteId) {
+      const trip = getCurrentTrip();
+      const note = trip.notes.find(n => n.id === noteId);
+      if (!note) return;
+      note.pinned = !note.pinned;
+      note.modifiedAt = Date.now();
+      saveState();
+      renderApp();
+      showToast(note.pinned ? '已置頂此筆記' : '已取消置頂');
     }
 
     function copyNoteContent(noteId) {
@@ -1812,12 +1990,17 @@
           : items.map(item => `
               <div class="flex items-center justify-between gap-2 py-2 border-b border-sand/60 last:border-none">
                 <label class="flex items-center gap-3 flex-1 cursor-pointer select-none min-w-0">
-                  <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')" class="w-4 h-4 rounded accent-sage-500 cursor-pointer shrink-0" />
+                  <input type="checkbox" ${item.checked ? 'checked' : ''} data-id="${escapeHtml(item.id)}" onchange="toggleChecklistItem(this.dataset.id)" class="w-4 h-4 rounded accent-sage-500 cursor-pointer shrink-0" />
                   <span class="text-sm ${item.checked ? 'line-through text-charcoal-400' : 'text-charcoal-900 font-medium'} truncate transition">${escapeHtml(item.text)}</span>
                 </label>
-                <button type="button" onclick="deleteChecklistItem('${item.id}')" class="p-1 text-charcoal-400 hover:text-rose-500 rounded-lg transition shrink-0" title="移除項目">
-                  <i data-lucide="x" class="w-3.5 h-3.5"></i>
-                </button>
+                <div class="flex items-center gap-0.5 shrink-0">
+                  <button type="button" data-id="${escapeHtml(item.id)}" onclick="openChecklistModal(this.dataset.id)" class="p-1 text-charcoal-400 hover:text-sage-600 rounded-lg transition" title="編輯項目">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button type="button" data-id="${escapeHtml(item.id)}" onclick="deleteChecklistItem(this.dataset.id)" class="p-1 text-charcoal-400 hover:text-rose-500 rounded-lg transition" title="移除項目">
+                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
               </div>
             `).join('');
 
@@ -1878,6 +2061,7 @@
       const item = trip.checklist.find(c => c.id === itemId);
       if (item) {
         item.checked = !item.checked;
+        item.modifiedAt = Date.now();
         saveState();
         renderApp();
       }
@@ -1894,7 +2078,11 @@
     function confirmResetChecklist() {
       openConfirmModal('重置行李勾選', '確定要將所有行李項目的勾選狀態取消嗎？（適合下次出發前重新核對）', '確認重置', () => {
         const trip = getCurrentTrip();
-        trip.checklist.forEach(c => { c.checked = false; });
+        const now = Date.now();
+        trip.checklist.forEach(c => {
+          c.checked = false;
+          c.modifiedAt = now;
+        });
         saveState();
         renderApp();
         showToast('已重置所有勾選狀態');
@@ -1904,31 +2092,32 @@
     // ==========================================
     // 7. 彈窗系統 (Modals)
     // ==========================================
-    function destroyActivePeer() {
-      if (activePeer) {
-        try {
-          activePeer.destroy();
-        } catch (e) {}
-        activePeer = null;
-      }
-    }
-
     function openModal(htmlContent) {
       const container = document.getElementById('modal-container');
       const body = document.getElementById('modal-body');
       body.innerHTML = htmlContent;
       container.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
       if (window.lucide) {
         lucide.createIcons();
       }
     }
 
     function closeModal() {
-      destroyActivePeer();
       pendingNoteImageBase64 = '';
       pendingNoteImageStats = null;
       document.getElementById('modal-container').classList.add('hidden');
+      document.body.style.overflow = '';
     }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const container = document.getElementById('modal-container');
+        if (container && !container.classList.contains('hidden')) {
+          closeModal();
+        }
+      }
+    });
 
     // ------------------------------------------
     // 彈窗 A：新增 / 編輯 每日行程項目 (含即時台幣換算)
@@ -1939,6 +2128,7 @@
       const isEdit = Boolean(act);
       const currInfo = getTripCurrencyInfo(trip);
 
+      const theme = THEME_COLORS[trip.theme] || THEME_COLORS.terra;
       const catOptions = Object.entries(ACTIVITY_CATEGORIES)
         .map(([k, v]) => `<option value="${k}" ${(act?.category || 'sightseeing') === k ? 'selected' : ''}>${v.label}</option>`)
         .join('');
@@ -1961,7 +2151,7 @@
             <button type="button" onclick="closeModal()" class="p-1.5 rounded-full bg-cream text-charcoal-700"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
 
-          <form onsubmit="saveActivityForm(event, '${activityId || ''}')" class="space-y-3.5">
+          <form data-id="${escapeHtml(activityId || '')}" onsubmit="saveActivityForm(event, this.dataset.id)" class="space-y-3.5">
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-bold text-charcoal-700 mb-1">安排天數</label>
@@ -2015,7 +2205,7 @@
               <textarea name="note" rows="2" placeholder="訂位代號、必點菜單或交通提醒..." class="w-full bg-cream border border-sand rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-terra-500">${escapeHtml(act?.note || '')}</textarea>
             </div>
 
-            <button type="submit" class="w-full py-3 rounded-2xl bg-terra-500 text-white font-bold text-sm shadow-sm hover:bg-terra-600 active:scale-[0.99] transition">
+            <button type="submit" class="w-full py-3 rounded-2xl ${theme.bg} text-white font-bold text-sm shadow-sm hover:opacity-95 active:scale-[0.99] transition">
               ${isEdit ? '儲存修改' : '加入行程'}
             </button>
           </form>
@@ -2050,7 +2240,8 @@
         category: fd.get('category'),
         cost: Number(fd.get('cost')) || 0,
         location: fd.get('location').trim(),
-        note: fd.get('note').trim()
+        note: fd.get('note').trim(),
+        modifiedAt: Date.now()
       };
 
       if (activityId) {
@@ -2149,10 +2340,11 @@
 
     function openNoteModal(noteId = null) {
       const trip = getCurrentTrip();
+      const theme = THEME_COLORS[trip.theme] || THEME_COLORS.terra;
       const note = noteId ? trip.notes.find(n => n.id === noteId) : null;
       const isEdit = Boolean(note);
 
-      pendingNoteImageBase64 = note?.image || '';
+      pendingNoteImageBase64 = isSafeImageDataUrl(note?.image) ? note.image.trim() : '';
       pendingNoteImageStats = pendingNoteImageBase64
         ? { existingBytes: estimateBase64Bytes(pendingNoteImageBase64) }
         : null;
@@ -2168,7 +2360,7 @@
             <button type="button" onclick="closeModal()" class="p-1.5 rounded-full bg-cream text-charcoal-700"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
 
-          <form onsubmit="saveNoteForm(event, '${noteId || ''}')" onpaste="handleNoteFormPaste(event)" class="space-y-3.5">
+          <form data-id="${escapeHtml(noteId || '')}" onsubmit="saveNoteForm(event, this.dataset.id)" onpaste="handleNoteFormPaste(event)" class="space-y-3.5">
             <div>
               <label class="block text-xs font-bold text-charcoal-700 mb-1">筆記分類</label>
               <select name="category" class="w-full bg-cream border border-sand rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-terra-500">
@@ -2207,7 +2399,7 @@
               <textarea name="content" rows="5" required placeholder="寫下任何你想記住的資訊..." class="w-full bg-cream border border-sand rounded-xl px-3 py-2.5 text-sm leading-relaxed focus:outline-none focus:border-terra-500">${escapeHtml(note?.content || '')}</textarea>
             </div>
 
-            <button type="submit" class="w-full py-3 rounded-2xl bg-terra-500 text-white font-bold text-sm shadow-sm hover:bg-terra-600 active:scale-[0.99] transition">
+            <button type="submit" class="w-full py-3 rounded-2xl ${theme.bg} text-white font-bold text-sm shadow-sm hover:opacity-95 active:scale-[0.99] transition">
               ${isEdit ? '更新筆記' : '儲存筆記'}
             </button>
           </form>
@@ -2221,7 +2413,8 @@
       const area = document.getElementById('note-image-preview-area');
       if (!area) return;
 
-      if (!pendingNoteImageBase64) {
+      const safeImg = isSafeImageDataUrl(pendingNoteImageBase64) ? pendingNoteImageBase64.trim() : '';
+      if (!safeImg) {
         area.innerHTML = `
           <label class="flex flex-col items-center justify-center py-3 cursor-pointer text-center gap-1.5">
             <div class="w-9 h-9 rounded-xl bg-paper border border-sand text-sage-600 flex items-center justify-center shadow-2xs">
@@ -2252,7 +2445,7 @@
         area.innerHTML = `
           <div class="space-y-2">
             <div class="relative rounded-xl overflow-hidden border border-sand bg-paper">
-              <img src="${pendingNoteImageBase64}" alt="筆記附圖預覽" class="w-full max-h-48 object-contain mx-auto bg-charcoal-900/5" />
+              <img src="${safeImg}" alt="筆記附圖預覽" class="w-full max-h-48 object-contain mx-auto bg-charcoal-900/5" />
               <div class="absolute top-2 right-2 flex items-center gap-1.5">
                 <label class="px-2.5 py-1 rounded-lg bg-paper/95 text-charcoal-800 border border-sand text-[11px] font-bold shadow-xs cursor-pointer hover:bg-cream transition">
                   更換圖片
@@ -2332,7 +2525,8 @@
     function openImageLightbox(noteId) {
       const trip = getCurrentTrip();
       const note = trip.notes.find(n => n.id === noteId);
-      if (!note || !note.image) return;
+      const safeImg = isSafeImageDataUrl(note?.image) ? note.image.trim() : '';
+      if (!safeImg) return;
 
       openModal(`
         <div class="p-4 space-y-3 bg-paper">
@@ -2341,7 +2535,7 @@
             <button type="button" onclick="closeModal()" class="p-1.5 rounded-full bg-cream text-charcoal-700 shrink-0"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
           <div class="rounded-2xl overflow-hidden bg-cream border border-sand flex items-center justify-center">
-            <img src="${note.image}" alt="${escapeHtml(note.title)}" class="max-h-[70vh] w-auto object-contain" />
+            <img src="${safeImg}" alt="${escapeHtml(note.title)}" class="max-h-[70vh] w-auto object-contain" />
           </div>
         </div>
       `);
@@ -2353,12 +2547,15 @@
       const trip = getCurrentTrip();
       const todayStr = formatDateISO(new Date());
 
+      const existingNote = noteId ? trip.notes.find(n => n.id === noteId) : null;
       const payload = {
         id: noteId || generateId('note'),
         category: fd.get('category'),
         title: fd.get('title').trim(),
         content: fd.get('content').trim(),
         image: pendingNoteImageBase64 || '',
+        pinned: Boolean(existingNote?.pinned),
+        modifiedAt: Date.now(),
         updatedAt: todayStr
       };
 
@@ -2388,21 +2585,24 @@
     }
 
     // ------------------------------------------
-    // 彈窗 C：新增行李清單項目
+    // 彈窗 C：新增 / 編輯行李清單項目
     // ------------------------------------------
-    function openChecklistModal() {
+    function openChecklistModal(itemId = null) {
+      const trip = getCurrentTrip();
+      const item = itemId ? trip.checklist.find(c => c.id === itemId) : null;
+      const isEdit = Boolean(item);
       const catOptions = Object.entries(CHECKLIST_CATEGORIES)
-        .map(([k, v]) => `<option value="${k}">${v.label}</option>`)
+        .map(([k, v]) => `<option value="${k}" ${(item?.category || 'docs') === k ? 'selected' : ''}>${v.label}</option>`)
         .join('');
 
       openModal(`
         <div class="p-5 space-y-4">
           <div class="flex items-center justify-between border-b border-sand pb-3">
-            <h3 class="font-bold text-base text-charcoal-900">新增行李項目</h3>
+            <h3 class="font-bold text-base text-charcoal-900">${isEdit ? '編輯行李項目' : '新增行李項目'}</h3>
             <button type="button" onclick="closeModal()" class="p-1.5 rounded-full bg-cream text-charcoal-700"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
 
-          <form onsubmit="saveChecklistForm(event)" class="space-y-3.5">
+          <form data-id="${escapeHtml(itemId || '')}" onsubmit="saveChecklistForm(event, this.dataset.id)" class="space-y-3.5">
             <div>
               <label class="block text-xs font-bold text-charcoal-700 mb-1">分類</label>
               <select name="category" class="w-full bg-cream border border-sand rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-terra-500">
@@ -2411,32 +2611,45 @@
             </div>
             <div>
               <label class="block text-xs font-bold text-charcoal-700 mb-1">物品名稱 *</label>
-              <input type="text" name="text" required placeholder="例如：國際駕照日文譯本 / 頸枕" class="w-full bg-cream border border-sand rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-terra-500" />
+              <input type="text" name="text" required placeholder="例如：國際駕照日文譯本 / 頸枕" value="${escapeHtml(item?.text || '')}" class="w-full bg-cream border border-sand rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-terra-500" />
             </div>
             <button type="submit" class="w-full py-3 rounded-2xl bg-sage-500 text-white font-bold text-sm shadow-sm hover:bg-sage-600 active:scale-[0.99] transition">
-              加入清單
+              ${isEdit ? '儲存修改' : '加入清單'}
             </button>
           </form>
         </div>
       `);
     }
 
-    function saveChecklistForm(e) {
+    function saveChecklistForm(e, itemId = '') {
       e.preventDefault();
       const fd = new FormData(e.target);
       const trip = getCurrentTrip();
       const cat = fd.get('category');
+      const text = fd.get('text').trim();
       collapsedChecklistCats[cat] = false;
-      trip.checklist.push({
-        id: generateId('chk'),
-        category: cat,
-        text: fd.get('text').trim(),
-        checked: false
-      });
+
+      if (itemId) {
+        const existing = trip.checklist.find(c => c.id === itemId);
+        if (existing) {
+          existing.category = cat;
+          existing.text = text;
+          existing.modifiedAt = Date.now();
+        }
+      } else {
+        trip.checklist.push({
+          id: generateId('chk'),
+          category: cat,
+          text,
+          checked: false,
+          modifiedAt: Date.now()
+        });
+      }
+
       saveState();
       closeModal();
       renderApp();
-      showToast('已加入行李清單');
+      showToast(itemId ? '已更新行李項目' : '已加入行李清單');
     }
 
     // ------------------------------------------
@@ -2449,7 +2662,7 @@
         const cInfo = getTripCurrencyInfo(t);
         return `
           <div class="flex items-center justify-between p-3 rounded-2xl border ${isCurrent ? 'border-terra-500 bg-terra-50/40' : 'border-sand bg-cream'} gap-2">
-            <button type="button" onclick="selectTrip('${t.id}')" class="flex items-center gap-3 text-left flex-1 min-w-0">
+            <button type="button" data-id="${escapeHtml(t.id)}" onclick="selectTrip(this.dataset.id)" class="flex items-center gap-3 text-left flex-1 min-w-0">
               <div class="w-10 h-10 rounded-xl ${theme.bg} text-white flex items-center justify-center shrink-0">
                 <i data-lucide="compass" class="w-5 h-5"></i>
               </div>
@@ -2462,12 +2675,12 @@
               </div>
             </button>
             <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="openTripFormModal('${t.id}')" class="p-2 text-charcoal-500 hover:text-sage-600 rounded-xl hover:bg-paper transition" title="編輯旅程">
+              <button type="button" data-id="${escapeHtml(t.id)}" onclick="openTripFormModal(this.dataset.id)" class="p-2 text-charcoal-500 hover:text-sage-600 rounded-xl hover:bg-paper transition" title="編輯旅程">
                 <i data-lucide="pencil" class="w-4 h-4"></i>
               </button>
               ${
                 appState.trips.length > 1
-                  ? `<button type="button" onclick="confirmDeleteTrip('${t.id}')" class="p-2 text-charcoal-500 hover:text-rose-500 rounded-xl hover:bg-paper transition" title="刪除旅程">
+                  ? `<button type="button" data-id="${escapeHtml(t.id)}" onclick="confirmDeleteTrip(this.dataset.id)" class="p-2 text-charcoal-500 hover:text-rose-500 rounded-xl hover:bg-paper transition" title="刪除旅程">
                       <i data-lucide="trash-2" class="w-4 h-4"></i>
                     </button>`
                   : ''
@@ -2536,6 +2749,8 @@
       const currentCurrency = trip?.currency || 'JPY';
       const currentSymbol = trip?.currencySymbol || '¥';
       const currentRate = trip?.exchangeRate || 0.215;
+      const currentBudget = trip?.budget || '';
+      const formTheme = THEME_COLORS[trip?.theme] || THEME_COLORS.terra;
 
       const themeRadios = Object.entries(THEME_COLORS).map(([k, v]) => `
         <label class="cursor-pointer">
@@ -2557,7 +2772,7 @@
             <button type="button" onclick="closeModal()" class="p-1.5 rounded-full bg-cream text-charcoal-700"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
 
-          <form onsubmit="saveTripForm(event, '${tripId || ''}')" class="space-y-3.5">
+          <form data-id="${escapeHtml(tripId || '')}" onsubmit="saveTripForm(event, this.dataset.id)" class="space-y-3.5">
             <div>
               <label class="block text-xs font-bold text-charcoal-700 mb-1">旅程名稱 *</label>
               <input type="text" name="title" required placeholder="例如：京阪神賞楓六日遊" value="${escapeHtml(trip?.title || '')}" class="w-full bg-cream border border-sand rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-terra-500" />
@@ -2586,12 +2801,15 @@
 
             <!-- 幣別與匯率設定區塊 -->
             <div class="bg-cream rounded-2xl p-3.5 border border-sand space-y-3">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between gap-2">
                 <label class="text-xs font-bold text-charcoal-900 flex items-center gap-1.5">
                   <i data-lucide="coins" class="w-3.5 h-3.5 text-terra-500"></i>
                   當地幣別與台幣匯率設定
                 </label>
-                <span class="text-[10px] text-charcoal-500">顯示價錢自動比對 TWD</span>
+                <button type="button" id="fetch-live-rate-btn" onclick="fetchLiveExchangeRate()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-sage-50 text-sage-700 border border-sage-200 hover:bg-sage-100 flex items-center gap-1 transition">
+                  <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                  <span>抓取即時匯率</span>
+                </button>
               </div>
 
               <!-- 常用幣別快選 -->
@@ -2618,6 +2836,11 @@
               <div id="trip-rate-preview-box" class="bg-paper rounded-xl px-3 py-2 border border-sand text-[11px] text-charcoal-700 flex items-center justify-between">
                 <span>換算參考載入中...</span>
               </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-charcoal-700 mb-1">旅程總預算上限 (當地幣別，選填)</label>
+                <input type="number" name="budget" min="0" step="any" placeholder="例如：80000（留空則不顯示預算進度條）" value="${currentBudget}" class="w-full bg-paper border border-sand rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:border-terra-500" />
+              </div>
             </div>
 
             <div>
@@ -2632,7 +2855,7 @@
               <textarea name="coverNote" rows="2" placeholder="寫下這趟旅行的重點目標或提醒事項..." class="w-full bg-cream border border-sand rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-terra-500">${escapeHtml(trip?.coverNote || '')}</textarea>
             </div>
 
-            <button type="submit" class="w-full py-3 rounded-2xl bg-terra-500 text-white font-bold text-sm shadow-sm hover:bg-terra-600 active:scale-[0.99] transition">
+            <button type="submit" class="w-full py-3 rounded-2xl ${formTheme.bg} text-white font-bold text-sm shadow-sm hover:opacity-95 active:scale-[0.99] transition">
               ${isEdit ? '儲存旅程設定' : '建立並開啟手帳'}
             </button>
           </form>
@@ -2692,6 +2915,45 @@
       `;
     }
 
+    async function fetchLiveExchangeRate() {
+      const codeInput = document.getElementById('trip-currency-code');
+      const rateInput = document.getElementById('trip-exchange-rate');
+      const btn = document.getElementById('fetch-live-rate-btn');
+      const code = (codeInput?.value || 'JPY').toUpperCase().trim();
+
+      if (!code || code === 'TWD') {
+        if (rateInput) rateInput.value = 1;
+        updateTripRatePreview();
+        showToast('新台幣對台幣匯率固定為 1');
+        return;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.classList.add('opacity-60');
+      }
+      try {
+        const resp = await fetch(`https://open.er-api.com/v6/latest/${encodeURIComponent(code)}`);
+        if (!resp.ok) throw new Error('HTTP error');
+        const data = await resp.json();
+        const twdRate = data?.rates?.TWD;
+        if (!twdRate || !Number.isFinite(twdRate)) {
+          throw new Error('查無此幣別匯率');
+        }
+        const rounded = Number(twdRate.toFixed(4));
+        if (rateInput) rateInput.value = rounded;
+        updateTripRatePreview();
+        showToast(`已更新即時匯率：1 ${code} = ${rounded} TWD`);
+      } catch (err) {
+        showToast('無法取得即時匯率（可能處於離線或幣別代碼不支援）');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.classList.remove('opacity-60');
+        }
+      }
+    }
+
     function saveTripForm(e, tripId) {
       e.preventDefault();
       const fd = new FormData(e.target);
@@ -2699,6 +2961,8 @@
       const rawCode = (fd.get('currency') || 'TWD').toUpperCase().trim() || 'TWD';
       const rawSymbol = (fd.get('currencySymbol') || (rawCode === 'TWD' ? 'NT$' : rawCode)).trim();
       const rawRate = rawCode === 'TWD' ? 1 : (Number(fd.get('exchangeRate')) > 0 ? Number(fd.get('exchangeRate')) : 1);
+      const rawBudget = Math.max(0, Number(fd.get('budget')) || 0);
+      let clampedCount = 0;
 
       if (tripId) {
         const trip = appState.trips.find(t => t.id === tripId);
@@ -2710,9 +2974,16 @@
           trip.currency = rawCode;
           trip.currencySymbol = rawSymbol;
           trip.exchangeRate = rawRate;
+          trip.budget = rawBudget;
           trip.theme = fd.get('theme') || 'terra';
           trip.coverNote = fd.get('coverNote').trim();
           trip.updatedAt = Date.now();
+          (trip.itinerary || []).forEach(act => {
+            if (act.day > daysVal) {
+              act.day = daysVal;
+              clampedCount += 1;
+            }
+          });
         }
       } else {
         const newTrip = {
@@ -2724,6 +2995,7 @@
           currency: rawCode,
           currencySymbol: rawSymbol,
           exchangeRate: rawRate,
+          budget: rawBudget,
           theme: fd.get('theme') || 'terra',
           coverNote: fd.get('coverNote').trim(),
           updatedAt: Date.now(),
@@ -2744,7 +3016,11 @@
       saveState();
       closeModal();
       renderApp();
-      showToast(tripId ? '旅程與匯率設定已更新' : '新旅程已建立！');
+      if (clampedCount > 0) {
+        showToast(`已更新設定，原超出天數的 ${clampedCount} 個行程已移至 Day ${daysVal}`);
+      } else {
+        showToast(tripId ? '旅程與匯率設定已更新' : '新旅程已建立！');
+      }
     }
 
     // ------------------------------------------
@@ -2816,7 +3092,7 @@
             <button type="button" onclick="copyCalcResult()" class="py-2.5 rounded-xl bg-paper border border-sand text-charcoal-700 text-xs font-bold hover:bg-cream transition">
               複製結果
             </button>
-            <button type="button" onclick="openTripFormModal('${trip.id}')" class="py-2.5 rounded-xl bg-sage-500 text-white text-xs font-bold hover:bg-sage-600 transition">
+            <button type="button" data-trip-id="${escapeHtml(trip.id)}" onclick="openTripFormModal(this.dataset.tripId)" class="py-2.5 rounded-xl bg-sage-500 text-white text-xs font-bold hover:bg-sage-600 transition">
               調整匯率
             </button>
           </div>
@@ -2859,7 +3135,7 @@
     }
 
     // ------------------------------------------
-    // 彈窗 G：雙機同步（文字同步碼 + PeerJS 連線）與本機儲存空間監控
+    // 彈窗 G：雙機同步（文字同步碼 + 離線 QR）與本機儲存空間監控
     // ------------------------------------------
     async function computeStorageMetrics() {
       const jsonStr = JSON.stringify(appState);
@@ -2956,16 +3232,13 @@
           });
           saveState(appState, false);
           renderApp();
-          openSyncModal(syncModalTab);
+          openSyncModal();
           showToast(removedCount > 0 ? `已清理 ${removedCount} 張照片並保留所有文字` : '目前沒有可清理的筆記照片');
         }
       );
     }
 
-    function openSyncModal(initialTab = 'text', prefillCode = '') {
-      syncModalTab = initialTab;
-      destroyActivePeer();
-
+    function openSyncModal() {
       openModal(`
         <div class="p-5 overflow-y-auto space-y-4">
           <div class="flex items-center justify-between border-b border-sand pb-3">
@@ -2975,7 +3248,7 @@
               </div>
               <div>
                 <h3 class="font-bold text-base text-charcoal-900">雙機同步與空間管理</h3>
-                <p class="text-[11px] text-charcoal-500">免連線文字同步碼 · PeerJS 連線 · IndexedDB 空間</p>
+                <p class="text-[11px] text-charcoal-500">免連線文字同步碼 · 離線 QR Code · IndexedDB 空間</p>
               </div>
             </div>
             <button type="button" onclick="closeModal()" class="p-1.5 rounded-full bg-cream text-charcoal-700"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -2992,7 +3265,7 @@
                 <input type="radio" name="globalSyncMergeMode" value="merge" ${syncMergeMode === 'merge' ? 'checked' : ''} onchange="syncMergeMode='merge'" class="sr-only peer" />
                 <div class="p-2.5 rounded-xl bg-paper border border-sand peer-checked:border-sage-500 peer-checked:bg-sage-50/70 transition">
                   <div class="text-xs font-bold text-charcoal-900">智慧合併雙邊</div>
-                  <div class="text-[10px] text-charcoal-500 mt-0.5">依旅程 ID 合併，保留較新版本</div>
+                  <div class="text-[10px] text-charcoal-500 mt-0.5">依項目時間戳合併，保留雙方修改</div>
                 </div>
               </label>
               <label class="cursor-pointer">
@@ -3005,20 +3278,66 @@
             </div>
           </div>
 
-          <!-- 兩大同步分頁切換 -->
-          <div class="grid grid-cols-2 gap-1.5 bg-cream p-1.5 rounded-2xl border border-sand">
-            <button type="button" id="sync-tab-text" onclick="switchSyncTab('text')" class="py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
-              <i data-lucide="clipboard-copy" class="w-3.5 h-3.5 shrink-0"></i>
-              <span class="truncate">文字同步碼 (推薦)</span>
-            </button>
-            <button type="button" id="sync-tab-peer" onclick="switchSyncTab('peer')" class="py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
-              <i data-lucide="radio" class="w-3.5 h-3.5 shrink-0"></i>
-              <span class="truncate">PeerJS 連線 / QR</span>
-            </button>
-          </div>
+          <div class="space-y-3">
+            <!-- 發送端：產生並複製文字同步碼 -->
+            <div class="bg-cream rounded-2xl p-4 border border-sand space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-extrabold text-charcoal-900 flex items-center gap-1.5">
+                  <span class="w-5 h-5 rounded-full bg-terra-500 text-white text-[10px] flex items-center justify-center font-bold">發</span>
+                  發送端：產生並複製同步文字碼
+                </h4>
+                <span class="text-[10px] font-semibold text-sage-700 bg-sage-50 px-2 py-0.5 rounded-full">免連線・不受防火牆影響</span>
+              </div>
+              <p class="text-[11px] text-charcoal-600 leading-relaxed">
+                將旅程資料壓縮編碼為 <code class="bg-paper px-1.5 py-0.5 rounded border border-sand text-terra-600 font-mono">TABINOTE:</code> 純文字，貼到 LINE 或 Telegram 傳給另一台裝置即可。
+              </p>
 
-          <!-- 分頁內容區 -->
-          <div id="sync-tab-content"></div>
+              <!-- 發送範圍與瘦身選項 -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <label class="flex items-center gap-2 bg-paper px-3 py-2 rounded-xl border border-sand cursor-pointer select-none">
+                  <input type="checkbox" id="sync-opt-current-only" class="w-4 h-4 rounded accent-terra-500 shrink-0" />
+                  <span class="text-[11px] font-bold text-charcoal-800">僅同步目前這趟旅程</span>
+                </label>
+                <label class="flex items-center gap-2 bg-paper px-3 py-2 rounded-xl border border-sand cursor-pointer select-none">
+                  <input type="checkbox" id="sync-opt-strip-images" checked class="w-4 h-4 rounded accent-terra-500 shrink-0" />
+                  <span class="text-[11px] font-bold text-charcoal-800">略過筆記圖片（極速瘦身）</span>
+                </label>
+              </div>
+
+              <button type="button" onclick="handleGenerateAndCopyTextSyncCode()" class="w-full py-2.5 px-4 rounded-xl bg-terra-500 hover:bg-terra-600 text-white font-bold text-xs shadow-xs flex items-center justify-center gap-2 active:scale-[0.99] transition">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                <span>產生並複製同步文字碼</span>
+              </button>
+
+              <!-- 產生結果顯示與字元提示 -->
+              <div id="text-sync-generated-box" class="hidden space-y-2 pt-1">
+                <textarea id="text-sync-output" readonly rows="2" onclick="this.select()" class="w-full bg-paper border border-sand rounded-xl p-2 text-[11px] font-mono text-charcoal-600 focus:outline-none"></textarea>
+                <div id="text-sync-meta" class="text-[11px] leading-relaxed"></div>
+                <div id="text-sync-qr-wrap" class="hidden bg-paper rounded-2xl p-3 border border-sand text-center space-y-1.5">
+                  <span class="text-[11px] font-bold text-sage-700 block">免網路離線直掃 QR Code（掃描後自動帶入預覽）</span>
+                  <div id="text-sync-qrcode-box" class="inline-block"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 接收端：貼上文字同步碼一鍵匯入 -->
+            <div class="bg-cream rounded-2xl p-4 border border-sand space-y-2.5">
+              <h4 class="text-xs font-extrabold text-charcoal-900 flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-sage-500 text-white text-[10px] flex items-center justify-center font-bold">收</span>
+                接收端：貼上同步文字碼匯入
+              </h4>
+              <textarea
+                id="text-sync-input"
+                rows="3"
+                placeholder="在此長按貼上以 TABINOTE: 開頭的完整同步文字碼..."
+                class="w-full bg-paper border border-sand focus:border-sage-500 rounded-xl p-2.5 text-xs font-mono text-charcoal-900 placeholder:text-charcoal-400 focus:outline-none"
+              ></textarea>
+              <button type="button" onclick="handleImportTextSyncCode()" class="w-full py-2.5 px-4 rounded-xl bg-sage-500 hover:bg-sage-600 text-white font-bold text-xs shadow-xs flex items-center justify-center gap-2 active:scale-[0.99] transition">
+                <i data-lucide="download-cloud" class="w-4 h-4"></i>
+                <span>一鍵匯入同步碼</span>
+              </button>
+            </div>
+          </div>
 
           <!-- 本機儲存空間使用量儀表板 -->
           <div id="storage-dashboard-card" class="bg-cream rounded-2xl border border-sand p-3.5">
@@ -3059,145 +3378,81 @@
         </div>
       `);
 
-      switchSyncTab(initialTab, prefillCode);
       refreshStorageDashboardCard();
     }
 
-    function switchSyncTab(tab, prefillCode = '') {
-      syncModalTab = tab;
-      destroyActivePeer();
+    function buildSyncPayloadState() {
+      const currentOnly = Boolean(document.getElementById('sync-opt-current-only')?.checked);
+      const stripImages = Boolean(document.getElementById('sync-opt-strip-images')?.checked);
 
-      const btnText = document.getElementById('sync-tab-text');
-      const btnPeer = document.getElementById('sync-tab-peer');
-      const content = document.getElementById('sync-tab-content');
-      if (!btnText || !btnPeer || !content) return;
+      const sourceTrips = currentOnly
+        ? [getCurrentTrip()].filter(Boolean)
+        : appState.trips;
 
-      if (tab === 'text') {
-        btnText.className = 'py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-terra-500 text-white shadow-2xs';
-        btnPeer.className = 'py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 text-charcoal-600 hover:text-charcoal-900';
+      const clonedTrips = sourceTrips.map(t => {
+        const copy = JSON.parse(JSON.stringify(t));
+        if (stripImages && Array.isArray(copy.notes)) {
+          copy.notes.forEach(n => { n.image = ''; });
+        }
+        return copy;
+      });
 
-        content.innerHTML = `
-          <div class="space-y-3">
-            <!-- 發送端：產生並複製文字同步碼 -->
-            <div class="bg-cream rounded-2xl p-4 border border-sand space-y-2.5">
-              <div class="flex items-center justify-between">
-                <h4 class="text-xs font-extrabold text-charcoal-900 flex items-center gap-1.5">
-                  <span class="w-5 h-5 rounded-full bg-terra-500 text-white text-[10px] flex items-center justify-center font-bold">發</span>
-                  發送端：產生並複製同步文字碼
-                </h4>
-                <span class="text-[10px] font-semibold text-sage-700 bg-sage-50 px-2 py-0.5 rounded-full">免連線・不受防火牆影響</span>
-              </div>
-              <p class="text-[11px] text-charcoal-600 leading-relaxed">
-                將目前共 <strong>${appState.trips.length}</strong> 趟旅程資料壓縮編碼為 <code class="bg-paper px-1.5 py-0.5 rounded border border-sand text-terra-600 font-mono">TABINOTE:</code> 純文字，貼到 LINE 或 Telegram 傳給另一台裝置即可。
-              </p>
-
-              <button type="button" onclick="handleGenerateAndCopyTextSyncCode()" class="w-full py-2.5 px-4 rounded-xl bg-terra-500 hover:bg-terra-600 text-white font-bold text-xs shadow-xs flex items-center justify-center gap-2 active:scale-[0.99] transition">
-                <i data-lucide="copy" class="w-4 h-4"></i>
-                <span>產生並複製同步文字碼</span>
-              </button>
-
-              <!-- 產生結果顯示與字元提示 -->
-              <div id="text-sync-generated-box" class="hidden space-y-1.5 pt-1">
-                <textarea id="text-sync-output" readonly rows="2" onclick="this.select()" class="w-full bg-paper border border-sand rounded-xl p-2 text-[11px] font-mono text-charcoal-600 focus:outline-none"></textarea>
-                <div id="text-sync-meta" class="text-[11px] leading-relaxed"></div>
-              </div>
-            </div>
-
-            <!-- 接收端：貼上文字同步碼一鍵匯入 -->
-            <div class="bg-cream rounded-2xl p-4 border border-sand space-y-2.5">
-              <h4 class="text-xs font-extrabold text-charcoal-900 flex items-center gap-1.5">
-                <span class="w-5 h-5 rounded-full bg-sage-500 text-white text-[10px] flex items-center justify-center font-bold">收</span>
-                接收端：貼上同步文字碼匯入
-              </h4>
-              <textarea
-                id="text-sync-input"
-                rows="3"
-                placeholder="在此長按貼上以 TABINOTE: 開頭的完整同步文字碼..."
-                class="w-full bg-paper border border-sand focus:border-sage-500 rounded-xl p-2.5 text-xs font-mono text-charcoal-900 placeholder:text-charcoal-400 focus:outline-none"
-              ></textarea>
-              <button type="button" onclick="handleImportTextSyncCode()" class="w-full py-2.5 px-4 rounded-xl bg-sage-500 hover:bg-sage-600 text-white font-bold text-xs shadow-xs flex items-center justify-center gap-2 active:scale-[0.99] transition">
-                <i data-lucide="download-cloud" class="w-4 h-4"></i>
-                <span>一鍵匯入同步碼</span>
-              </button>
-            </div>
-          </div>
-        `;
-        if (window.lucide) lucide.createIcons();
-      } else {
-        btnPeer.className = 'py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-sage-500 text-white shadow-2xs';
-        btnText.className = 'py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 text-charcoal-600 hover:text-charcoal-900';
-
-        currentSyncCode = String(Math.floor(100000 + Math.random() * 900000));
-        content.innerHTML = `
-          <div class="space-y-3">
-            <!-- 發送端 QR Code 與 6 位數連線碼 -->
-            <div class="bg-cream rounded-2xl p-4 border border-sand text-center space-y-2.5">
-              <p class="text-[11px] text-charcoal-600">另一台裝置可掃描 QR Code 或在下方輸入 6 位數連線碼接收：</p>
-
-              <div class="bg-paper p-2.5 rounded-2xl border border-sand inline-block shadow-2xs">
-                <div id="sync-qrcode-box" class="w-32 h-32 flex items-center justify-center"></div>
-              </div>
-
-              <div>
-                <span class="text-[10px] font-bold text-charcoal-400 block mb-1">6 位數連線碼（點擊複製）</span>
-                <button type="button" onclick="copyTextToClipboard('${currentSyncCode}', '已複製連線碼 ${currentSyncCode}')" class="inline-flex items-center gap-2 bg-paper border-2 border-terra-200 hover:border-terra-500 px-4 py-1.5 rounded-2xl text-xl font-extrabold tracking-[0.22em] text-terra-600 font-mono shadow-2xs active:scale-95 transition">
-                  <span>${currentSyncCode}</span>
-                  <i data-lucide="copy" class="w-4 h-4 text-charcoal-400"></i>
-                </button>
-              </div>
-
-              <div id="sync-sender-status" class="text-[11px] font-semibold text-charcoal-600 bg-paper px-3 py-1.5 rounded-xl border border-sand flex items-center justify-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                <span>正在建立點對點連線頻道...</span>
-              </div>
-            </div>
-
-            <!-- 接收端輸入 6 位數連線碼 -->
-            <div class="bg-cream rounded-2xl p-4 border border-sand space-y-2.5">
-              <label class="block text-xs font-bold text-charcoal-800">接收端：輸入發送端 6 位數連線碼</label>
-              <div class="flex gap-2">
-                <input
-                  type="text"
-                  id="sync-receive-code-input"
-                  inputmode="numeric"
-                  maxlength="6"
-                  value="${escapeHtml(prefillCode)}"
-                  placeholder="6 位數字"
-                  class="flex-1 bg-paper border-2 border-sand focus:border-sage-500 rounded-xl px-3 py-2 text-center text-lg font-extrabold tracking-[0.2em] font-mono text-charcoal-900 focus:outline-none"
-                />
-                <button type="button" id="sync-connect-btn" onclick="startPeerReceiver()" class="px-4 py-2 rounded-xl bg-sage-500 hover:bg-sage-600 text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 shrink-0 active:scale-95 transition">
-                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                  <span>連線接收</span>
-                </button>
-              </div>
-              <div id="sync-receiver-status" class="hidden text-[11px] font-semibold px-3 py-2 rounded-xl border"></div>
-            </div>
-          </div>
-        `;
-        if (window.lucide) lucide.createIcons();
-        startPeerSender(currentSyncCode);
-      }
+      return {
+        currentTripId: currentOnly && clonedTrips[0] ? clonedTrips[0].id : appState.currentTripId,
+        trips: clonedTrips
+      };
     }
 
     async function handleGenerateAndCopyTextSyncCode() {
       try {
-        const codeStr = await encodeStateToTextSyncCode(appState);
+        const payloadState = buildSyncPayloadState();
+        const codeStr = await encodeStateToTextSyncCode(payloadState);
         const charLen = codeStr.length;
         const box = document.getElementById('text-sync-generated-box');
         const outEl = document.getElementById('text-sync-output');
         const metaEl = document.getElementById('text-sync-meta');
+        const qrWrap = document.getElementById('text-sync-qr-wrap');
+        const qrBox = document.getElementById('text-sync-qrcode-box');
+
+        const copied = await copyTextToClipboard(codeStr, '');
 
         if (box && outEl && metaEl) {
           box.classList.remove('hidden');
           outEl.value = codeStr;
           const isLineFriendly = charLen <= 9500;
+          const copyPrefix = copied ? '已複製！' : '已產生（請手動選取複製）！';
           metaEl.innerHTML = isLineFriendly
-            ? `<span class="text-sage-700 font-bold flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 shrink-0"></i> 已複製！共 ${charLen.toLocaleString()} 字元（適合直接貼入 LINE / Telegram 傳送）</span>`
-            : `<span class="text-amber-700 font-bold flex items-center gap-1"><i data-lucide="alert-triangle" class="w-3.5 h-3.5 shrink-0"></i> 已複製！共 ${charLen.toLocaleString()} 字元（因內含照片較長，若通訊軟體截斷請改用下方「匯出 JSON 備份檔」）</span>`;
+            ? `<span class="text-sage-700 font-bold flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 shrink-0"></i> ${copyPrefix}共 ${charLen.toLocaleString()} 字元（適合直接貼入 LINE / Telegram 傳送）</span>`
+            : `<span class="text-amber-700 font-bold flex items-center gap-1"><i data-lucide="alert-triangle" class="w-3.5 h-3.5 shrink-0"></i> ${copyPrefix}共 ${charLen.toLocaleString()} 字元（建議勾選「略過筆記圖片」或改用下方 JSON 備份檔）</span>`;
           if (window.lucide) lucide.createIcons();
         }
 
-        copyTextToClipboard(codeStr, `已產生並複製同步文字碼（${charLen.toLocaleString()} 字元）`);
+        if (qrWrap && qrBox) {
+          qrBox.innerHTML = '';
+          const baseUrl = window.location.href.split('?')[0].split('#')[0];
+          const directUrl = `${baseUrl}#sync-code=${codeStr}`;
+          if (window.QRCode && directUrl.length <= 1800 && !baseUrl.startsWith('file://')) {
+            try {
+              new QRCode(qrBox, {
+                text: directUrl,
+                width: 148,
+                height: 148,
+                colorDark: '#2B2927',
+                colorLight: '#FFFFFF',
+                correctLevel: QRCode.CorrectLevel.L
+              });
+              qrWrap.classList.remove('hidden');
+            } catch (e) {
+              qrWrap.classList.add('hidden');
+            }
+          } else {
+            qrWrap.classList.add('hidden');
+          }
+        }
+
+        showToast(copied
+          ? `已產生並複製同步文字碼（${charLen.toLocaleString()} 字元）`
+          : `已產生同步碼（${charLen.toLocaleString()} 字元），請手動複製`);
       } catch (err) {
         console.error('產生文字同步碼失敗:', err);
         showToast('產生同步碼失敗，請改用 JSON 備份檔');
@@ -3215,190 +3470,194 @@
 
       try {
         const decodedState = await decodeTextSyncCodeToState(rawText);
-        applyIncomingSyncState(decodedState, syncMergeMode);
-        closeModal();
-        renderApp();
-        showToast(syncMergeMode === 'merge' ? '已智慧合併文字同步碼資料！' : '已完整覆蓋並匯入同步碼資料！');
+        openSyncPreviewModal(decodedState, '文字同步碼');
       } catch (err) {
         console.error('解析文字同步碼失敗:', err);
         showToast(err.message || '同步碼格式錯誤或內容不完整，請確認已完整複製');
       }
     }
 
-    function startPeerSender(code) {
-      const qrBox = document.getElementById('sync-qrcode-box');
-      if (qrBox && window.QRCode) {
-        qrBox.innerHTML = '';
-        try {
-          const baseUrl = window.location.href.split('?')[0].split('#')[0];
-          const syncUrl = `${baseUrl}?sync=${code}`;
-          new QRCode(qrBox, {
-            text: syncUrl,
-            width: 124,
-            height: 124,
-            colorDark: '#2B2927',
-            colorLight: '#FFFFFF',
-            correctLevel: QRCode.CorrectLevel.M
-          });
-        } catch (err) {
-          qrBox.innerHTML = `<span class="text-[11px] text-charcoal-400">請輸入 6 位數連線碼</span>`;
-        }
-      }
+    let pendingSyncIncomingState = null;
 
-      const statusEl = document.getElementById('sync-sender-status');
-      if (!window.Peer) {
-        if (statusEl) statusEl.innerHTML = `<span class="text-rose-600">無法載入 PeerJS 連線模組，請改用「文字同步碼」分頁。</span>`;
-        return;
-      }
-
-      const peerId = `tabinote-sync-${code}`;
-      const peer = new Peer(peerId, { debug: 0 });
-      activePeer = peer;
-
-      peer.on('open', () => {
-        if (statusEl) {
-          statusEl.innerHTML = `
-            <span class="w-2 h-2 rounded-full bg-sage-500 animate-pulse"></span>
-            <span class="text-sage-700">等待另一台裝置連線中（若跨網路逾時請用「文字同步碼」）</span>
-          `;
-        }
+    function mergeItemList(localItems, incomingItems, localTripTs, incTripTs, isNote = false) {
+      const map = new Map();
+      (localItems || []).forEach(item => {
+        if (item && item.id) map.set(item.id, item);
       });
-
-      peer.on('connection', (conn) => {
-        if (statusEl) {
-          statusEl.innerHTML = `
-            <span class="w-2 h-2 rounded-full bg-terra-500 animate-ping"></span>
-            <span class="text-terra-600">裝置已連上！正在傳送最新行程與筆記...</span>
-          `;
+      (incomingItems || []).forEach(inc => {
+        if (!inc || !inc.id) return;
+        const loc = map.get(inc.id);
+        if (!loc) {
+          map.set(inc.id, inc);
+          return;
         }
-
-        conn.on('open', () => {
-          conn.send({
-            type: 'TABINOTE_SYNC_PAYLOAD',
-            sentAt: Date.now(),
-            state: appState
-          });
-        });
-
-        conn.on('data', (ack) => {
-          if (ack && ack.type === 'TABINOTE_SYNC_ACK') {
-            if (statusEl) {
-              statusEl.innerHTML = `
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-sage-600"></i>
-                <span class="text-sage-700 font-bold">同步完成！共傳送 ${appState.trips.length} 趟旅程資料</span>
-              `;
-              if (window.lucide) lucide.createIcons();
-            }
-            showToast('已成功將資料同步至另一台裝置！');
+        const locTs = Number(loc.modifiedAt) || localTripTs || 0;
+        const incTs = Number(inc.modifiedAt) || incTripTs || 0;
+        if (incTs >= locTs) {
+          if (isNote && !inc.image && loc.image) {
+            map.set(inc.id, { ...inc, image: loc.image });
+          } else {
+            map.set(inc.id, inc);
           }
-        });
-      });
-
-      peer.on('error', (err) => {
-        console.warn('PeerJS Sender Error:', err);
-        if (statusEl) {
-          statusEl.innerHTML = `<span class="text-rose-600">連線服務受限 (${err.type || '網路阻擋'})，建議改用「文字同步碼」傳送。</span>`;
         }
       });
+      return Array.from(map.values());
     }
 
-    function startPeerReceiver() {
-      const codeInput = document.getElementById('sync-receive-code-input');
-      const statusEl = document.getElementById('sync-receiver-status');
-      const btn = document.getElementById('sync-connect-btn');
-      const code = (codeInput?.value || '').trim().replace(/\D/g, '');
+    function mergeTripRecord(localTrip, incTrip) {
+      const locTs = Number(localTrip.updatedAt) || 0;
+      const incTs = Number(incTrip.updatedAt) || 0;
+      const base = incTs >= locTs ? { ...incTrip } : { ...localTrip };
 
-      if (code.length !== 6) {
-        showToast('請輸入完整的 6 位數連線碼');
-        if (codeInput) codeInput.focus();
-        return;
+      base.itinerary = mergeItemList(localTrip.itinerary, incTrip.itinerary, locTs, incTs, false);
+      base.notes = mergeItemList(localTrip.notes, incTrip.notes, locTs, incTs, true);
+      base.checklist = mergeItemList(localTrip.checklist, incTrip.checklist, locTs, incTs, false);
+      base.updatedAt = Math.max(locTs, incTs, Date.now());
+      return normalizeTripData(base);
+    }
+
+    function computeSyncPreview(incomingState, mode) {
+      const incomingTrips = (incomingState.trips || []).map(normalizeTripData);
+      const localMap = new Map(appState.trips.map(t => [t.id, normalizeTripData(t)]));
+
+      if (mode === 'overwrite') {
+        const totalActs = incomingTrips.reduce((s, t) => s + t.itinerary.length, 0);
+        const totalNotes = incomingTrips.reduce((s, t) => s + t.notes.length, 0);
+        return {
+          mode: 'overwrite',
+          tripCount: incomingTrips.length,
+          newTrips: incomingTrips.length,
+          mergedTrips: 0,
+          totalActs,
+          totalNotes,
+          tripTitles: incomingTrips.map(t => t.title)
+        };
       }
 
-      if (!window.Peer) {
-        showToast('無法載入 PeerJS 連線模組，請改用文字同步碼');
-        return;
-      }
+      let newTrips = 0;
+      let mergedTrips = 0;
+      let addedItems = 0;
+      let updatedItems = 0;
 
-      destroyActivePeer();
-      if (btn) {
-        btn.disabled = true;
-        btn.classList.add('opacity-70');
-      }
-      if (statusEl) {
-        statusEl.className = 'text-[11px] font-semibold px-3 py-2 rounded-xl border border-sand bg-paper text-charcoal-700 flex items-center justify-center gap-2';
-        statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-terra-500 animate-ping"></span><span>正在搜尋發送端 (${code})...</span>`;
-      }
-
-      const peer = new Peer({ debug: 0 });
-      activePeer = peer;
-
-      const timeoutTimer = setTimeout(() => {
-        if (statusEl) {
-          statusEl.className = 'text-[11px] font-semibold px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-600 text-center';
-          statusEl.textContent = '連線逾時：跨網路可能遭防火牆阻擋，建議切換至「文字同步碼 (推薦)」直接貼上匯入。';
+      incomingTrips.forEach(inc => {
+        const loc = localMap.get(inc.id);
+        if (!loc) {
+          newTrips += 1;
+          addedItems += inc.itinerary.length + inc.notes.length + inc.checklist.length;
+          return;
         }
-        if (btn) {
-          btn.disabled = false;
-          btn.classList.remove('opacity-70');
-        }
-        destroyActivePeer();
-      }, 15000);
-
-      peer.on('open', () => {
-        const targetId = `tabinote-sync-${code}`;
-        const conn = peer.connect(targetId, { reliable: true });
-
-        conn.on('open', () => {
-          if (statusEl) {
-            statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-sage-500 animate-pulse"></span><span>已連上發送端，正在接收資料...</span>`;
-          }
-        });
-
-        conn.on('data', (payload) => {
-          clearTimeout(timeoutTimer);
-          if (payload && payload.type === 'TABINOTE_SYNC_PAYLOAD' && payload.state && Array.isArray(payload.state.trips)) {
-            applyIncomingSyncState(payload.state, syncMergeMode);
-            conn.send({ type: 'TABINOTE_SYNC_ACK' });
-
-            if (window.history && window.location.search.includes('sync=')) {
-              const cleanUrl = window.location.href.split('?')[0];
-              window.history.replaceState({}, document.title, cleanUrl);
-            }
-
-            setTimeout(() => {
-              closeModal();
-              renderApp();
-              showToast(syncMergeMode === 'merge' ? '智慧合併同步成功！' : '已完整同步發送端資料！');
-            }, 350);
-          }
-        });
-
-        conn.on('error', () => {
-          clearTimeout(timeoutTimer);
-          if (statusEl) {
-            statusEl.className = 'text-[11px] font-semibold px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-600 text-center';
-            statusEl.textContent = '無法連線至發送端，請確認連線碼或改用「文字同步碼」。';
-          }
-          if (btn) {
-            btn.disabled = false;
-            btn.classList.remove('opacity-70');
-          }
-        });
+        mergedTrips += 1;
+        const locTs = Number(loc.updatedAt) || 0;
+        const incTs = Number(inc.updatedAt) || 0;
+        const countListDiff = (lArr, iArr) => {
+          const lMap = new Map((lArr || []).map(x => [x.id, x]));
+          (iArr || []).forEach(item => {
+            const ex = lMap.get(item.id);
+            if (!ex) addedItems += 1;
+            else if ((Number(item.modifiedAt) || incTs) > (Number(ex.modifiedAt) || locTs)) updatedItems += 1;
+          });
+        };
+        countListDiff(loc.itinerary, inc.itinerary);
+        countListDiff(loc.notes, inc.notes);
+        countListDiff(loc.checklist, inc.checklist);
       });
 
-      peer.on('error', (err) => {
-        clearTimeout(timeoutTimer);
-        if (statusEl) {
-          statusEl.className = 'text-[11px] font-semibold px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-600 text-center';
-          statusEl.textContent = err.type === 'peer-unavailable'
-            ? '找不到此連線碼，請確認發送端正停留在連線畫面，或改用「文字同步碼」。'
-            : `連線發生錯誤 (${err.type || '請重試'})`;
-        }
-        if (btn) {
-          btn.disabled = false;
-          btn.classList.remove('opacity-70');
-        }
-      });
+      return {
+        mode: 'merge',
+        tripCount: incomingTrips.length,
+        newTrips,
+        mergedTrips,
+        addedItems,
+        updatedItems,
+        tripTitles: incomingTrips.map(t => t.title)
+      };
+    }
+
+    function openSyncPreviewModal(incomingState, sourceLabel = '同步資料') {
+      pendingSyncIncomingState = incomingState;
+      renderSyncPreviewModalContent(sourceLabel);
+    }
+
+    function renderSyncPreviewModalContent(sourceLabel = '同步資料') {
+      if (!pendingSyncIncomingState) return;
+      const summary = computeSyncPreview(pendingSyncIncomingState, syncMergeMode);
+      const titlesPreview = summary.tripTitles.slice(0, 3).map(t => `<li class="truncate">• ${escapeHtml(t)}</li>`).join('');
+      const moreCount = summary.tripTitles.length > 3 ? `<li class="text-charcoal-400">...等共 ${summary.tripTitles.length} 趟旅程</li>` : '';
+
+      const diffBody = summary.mode === 'overwrite'
+        ? `<div class="bg-rose-50 border border-rose-200 rounded-2xl p-3.5 text-xs text-rose-700 space-y-1">
+            <p class="font-bold">將會完整覆蓋本機資料：</p>
+            <p>匯入 ${summary.tripCount} 趟旅程（含 ${summary.totalActs} 筆行程、${summary.totalNotes} 則筆記），本機原有未包含的旅程將被取代。</p>
+          </div>`
+        : `<div class="bg-sage-50 border border-sage-200 rounded-2xl p-3.5 text-xs text-sage-800 space-y-1.5">
+            <p class="font-bold">項目級智慧合併預覽：</p>
+            <div class="grid grid-cols-2 gap-2 pt-0.5">
+              <div class="bg-paper rounded-xl px-2.5 py-2 border border-sage-200/70">
+                <span class="text-[10px] text-charcoal-500 block">新增旅程 / 合併旅程</span>
+                <strong class="text-sm text-charcoal-900">${summary.newTrips} / ${summary.mergedTrips} 趟</strong>
+              </div>
+              <div class="bg-paper rounded-xl px-2.5 py-2 border border-sage-200/70">
+                <span class="text-[10px] text-charcoal-500 block">新增項目 / 更新項目</span>
+                <strong class="text-sm text-charcoal-900">+${summary.addedItems} / ↻${summary.updatedItems}</strong>
+              </div>
+            </div>
+            <p class="text-[11px] text-sage-700">各行程、筆記與行李會依項目時間戳各自合併，且不會洗掉本機已存圖片。</p>
+          </div>`;
+
+      openModal(`
+        <div class="p-5 overflow-y-auto space-y-4">
+          <div class="flex items-center justify-between border-b border-sand pb-3">
+            <h3 class="font-bold text-base text-charcoal-900 flex items-center gap-2">
+              <i data-lucide="git-compare" class="w-5 h-5 text-sage-600"></i>
+              確認套用${escapeHtml(sourceLabel)}
+            </h3>
+            <button type="button" onclick="cancelPendingSync()" class="p-1.5 rounded-full bg-cream text-charcoal-700"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+
+          <div class="bg-cream rounded-2xl p-3 border border-sand text-xs space-y-1">
+            <span class="font-bold text-charcoal-700 block">傳入內容包含（共 ${summary.tripCount} 趟旅程）：</span>
+            <ul class="text-charcoal-600 space-y-0.5">${titlesPreview}${moreCount}</ul>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-source="${escapeHtml(sourceLabel)}" onclick="switchPreviewSyncMode('merge', this.dataset.source)" class="p-2.5 rounded-xl border text-left transition ${syncMergeMode === 'merge' ? 'border-sage-500 bg-sage-50/80' : 'border-sand bg-cream'}">
+              <div class="text-xs font-bold text-charcoal-900">智慧合併雙邊</div>
+              <div class="text-[10px] text-charcoal-500 mt-0.5">保留雙方各自修改</div>
+            </button>
+            <button type="button" data-source="${escapeHtml(sourceLabel)}" onclick="switchPreviewSyncMode('overwrite', this.dataset.source)" class="p-2.5 rounded-xl border text-left transition ${syncMergeMode === 'overwrite' ? 'border-terra-500 bg-terra-50/80' : 'border-sand bg-cream'}">
+              <div class="text-xs font-bold text-charcoal-900">完整覆蓋本機</div>
+              <div class="text-[10px] text-charcoal-500 mt-0.5">取代為傳入資料</div>
+            </button>
+          </div>
+
+          ${diffBody}
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button type="button" onclick="cancelPendingSync()" class="py-2.5 rounded-xl bg-cream border border-sand text-charcoal-700 font-semibold text-sm hover:bg-sand/40 transition">取消</button>
+            <button type="button" onclick="confirmPendingSyncApply()" class="py-2.5 rounded-xl ${syncMergeMode === 'overwrite' ? 'bg-rose-500 hover:bg-rose-600' : 'bg-sage-500 hover:bg-sage-600'} text-white font-bold text-sm transition">確認套用</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function switchPreviewSyncMode(mode, sourceLabel) {
+      syncMergeMode = mode;
+      renderSyncPreviewModalContent(sourceLabel);
+    }
+
+    function cancelPendingSync() {
+      pendingSyncIncomingState = null;
+      closeModal();
+    }
+
+    function confirmPendingSyncApply() {
+      if (!pendingSyncIncomingState) return;
+      const incoming = pendingSyncIncomingState;
+      pendingSyncIncomingState = null;
+      applyIncomingSyncState(incoming, syncMergeMode);
+      closeModal();
+      renderApp();
+      showToast(syncMergeMode === 'merge' ? '已智慧合併同步資料！' : '已完整覆蓋並套用資料！');
     }
 
     function applyIncomingSyncState(incomingState, mode = 'merge') {
@@ -3417,8 +3676,10 @@
         });
         incomingTrips.forEach(inc => {
           const existing = tripMap.get(inc.id);
-          if (!existing || (inc.updatedAt || 0) >= (existing.updatedAt || 0)) {
+          if (!existing) {
             tripMap.set(inc.id, inc);
+          } else {
+            tripMap.set(inc.id, mergeTripRecord(existing, inc));
           }
         });
         appState.trips = Array.from(tripMap.values());
@@ -3447,6 +3708,7 @@
 
     function handleImportFile(e) {
       const file = e.target.files[0];
+      e.target.value = '';
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function (evt) {
@@ -3456,12 +3718,7 @@
             throw new Error('格式不符');
           }
           parsed.trips = parsed.trips.map(normalizeTripData);
-          appState = parsed;
-          selectedDay = 1;
-          saveState(appState, false);
-          closeModal();
-          renderApp();
-          showToast('JSON 備份已成功還原！');
+          openSyncPreviewModal(parsed, 'JSON 備份檔');
         } catch (err) {
           showToast('JSON 檔案格式錯誤，無法匯入');
         }
@@ -3505,7 +3762,7 @@
           </div>
 
           <p class="text-xs text-charcoal-600 leading-relaxed">
-            本網頁支援 PWA 獨立應用程式模式！加入主畫面後，就能像原生 App 一樣全螢幕開啟，所有行程與筆記都會自動保存在手機中。
+            本網頁支援 PWA 獨立應用程式模式！加入主畫面後，就能像原生 App 一樣全螢幕開啟，所有行程與筆記都會自動保存在手機本機中（首次開啟頁面需連線載入介面樣式與圖示）。
           </p>
 
           ${promptBanner}
@@ -3560,12 +3817,18 @@
       renderApp();
 
       try {
-        const params = new URLSearchParams(window.location.search);
-        const syncParam = (params.get('sync') || '').replace(/\D/g, '');
-        if (syncParam.length === 6) {
+        const hash = window.location.hash || '';
+        if (hash.startsWith('#sync-code=')) {
+          const rawCode = decodeURIComponent(hash.slice('#sync-code='.length));
+          const cleanUrl = window.location.href.split('#')[0];
+          if (window.history) {
+            window.history.replaceState({}, document.title, cleanUrl);
+          }
+          const decodedState = await decodeTextSyncCodeToState(rawCode);
           setTimeout(() => {
-            openSyncModal('peer', syncParam);
+            openSyncPreviewModal(decodedState, '離線 QR Code');
           }, 250);
+          return;
         }
       } catch (e) {}
     });
